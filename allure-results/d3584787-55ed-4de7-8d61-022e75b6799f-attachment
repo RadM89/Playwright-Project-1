@@ -1,0 +1,61 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Frames handling
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\frames.spec.js:2:1
+
+# Error details
+
+```
+Error: locator.click: Test timeout of 30000ms exceeded.
+Call log:
+  - waiting for locator('//fame[@name=\'packageListFrame\']').contentFrame().locator('//a[text()=\'java.applet\']')
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\frames.spec.js:8:55
+```
+
+# Test source
+
+```ts
+   1 | const{test,expect }= require('@playwright/test')
+   2 | test("Frames handling", async({page}) => {
+   3 |
+   4 |     //iframe is an element where external page embedded
+   5 |     await page.goto("https://docs.oracle.com/javase/8/docs/api/")
+   6 |     const iframe=await page.frameLocator("//fame[@name='packageListFrame']")
+   7 |     await page.waitForTimeout(5000)
+>  8 |     await iframe.locator("//a[text()='java.applet']").click()
+     |                                                       ^ Error: locator.click: Test timeout of 30000ms exceeded.
+   9 |     await page.pause()
+  10 | })
+  11 | test("second example of frames", async({page}) =>
+  12 | {
+  13 |     await page.goto("https://ui.vision/demo/webtest/frames/")
+  14 |     //using url
+  15 |     const f=await page.frame({url:'https://ui.vision/demo/webtest/frames/frame_1.html'})
+  16 |    await f.locator("input[name='mytext1']").fill("Hello")
+  17 |     //frames using name of the frame
+  18 |    // const frames=await page.frame("frame[src='frame_2.html']")
+  19 |    //await frames.locator("input[name='mytext2']").fill("World")
+  20 |
+  21 | })
+  22 |
+  23 | test("Inner frames access", async ({page}) =>
+  24 | {
+  25 |     await page.goto("https://ui.vision/demo/webtest/frames/")
+  26 |     const parentframe=await page.frameLocator("(//frame)[3]")
+  27 |     //await parentframe.locator("input[name='mytext3']").fill("Automation")
+  28 |
+  29 |     const childframe= await parentframe.childframe()
+  30 |         
+  31 | }
+  32 |
+  33 |
+  34 |
+  35 | )
+```

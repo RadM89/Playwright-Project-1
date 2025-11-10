@@ -1,0 +1,634 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Third Test scenario
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\Automation\basic.spec.js:20:5
+
+# Error details
+
+```
+Error: locator.fill: Error: strict mode violation: getByPlaceholder('Name') resolved to 3 elements:
+    1) <input value="" type="text" required="" maxlength="20" name="first_name" autocomplete="off" id="inputFirstName" placeholder="First Name*" class="form-control shadow-none text-size-12 px-35 h-45 block w-full text-gray-80 input-lg"/> aka getByPlaceholder('First Name*')
+    2) <input value="" type="text" required="" maxlength="20" name="last_name" id="inputLastName" autocomplete="off" placeholder="Last Name*" class="form-control shadow-none text-size-12 px-35 h-45 block w-full text-gray-80 input-lg"/> aka getByPlaceholder('Last Name*')
+    3) <input id="name" type="text" name="name" required="" placeholder="Name" class="w-full border border-gray-90 text-size-14 rounded mt-10 px-10 py-5"/> aka getByRole('textbox', { name: 'Name' })
+
+Call log:
+  - waiting for getByPlaceholder('Name')
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\Automation\basic.spec.js:24:41
+```
+
+# Page snapshot
+
+```yaml
+- img "Join TestMu Conference"
+- text: TestMu 2025 - The Largest Virtual Software Testing Conference is Back | 50,000+ Attendees
+- link "... Register for free ...":
+  - img "..."
+  - text: Register for free
+  - img "..."
+- banner:
+  - navigation:
+    - link "Visit LambdaTest homepage":
+      - img "Logo"
+    - link "Platform"
+    - button "Solutions"
+    - button "Resources"
+    - button "Developers"
+    - link "Pricing"
+    - link "Login"
+    - button "Book a Demo"
+    - link "Get Started Free"
+- heading "Form Demo" [level=1]
+- heading "Input form validations" [level=2]
+- text: Name*
+- textbox "Name"
+- text: Email*
+- textbox "Email*"
+- text: Password*
+- textbox "Password*"
+- text: Company*
+- textbox "Company"
+- text: Website*
+- textbox "Website"
+- text: Country*
+- combobox:
+  - option "Choose an option" [disabled] [selected]
+  - option "Afghanistan"
+  - option "Aland Islands"
+  - option "Albania"
+  - option "Algeria"
+  - option "American Samoa"
+  - option "Andorra"
+  - option "Angola"
+  - option "Anguilla"
+  - option "Antarctica"
+  - option "Antigua and Barbuda"
+  - option "Argentina"
+  - option "Armenia"
+  - option "Aruba"
+  - option "Australia"
+  - option "Austria"
+  - option "Azerbaijan"
+  - option "Bahamas"
+  - option "Bahrain"
+  - option "Bangladesh"
+  - option "Barbados"
+  - option "Belarus"
+  - option "Belgium"
+  - option "Belize"
+  - option "Benin"
+  - option "Bermuda"
+  - option "Bhutan"
+  - option "Bolivia"
+  - option "Bonaire, Sint Eustatius and Saba"
+  - option "Bosnia and Herzegovina"
+  - option "Botswana"
+  - option "Bouvet Island"
+  - option "Brazil"
+  - option "British Indian Ocean Territory"
+  - option "Brunei Darussalam"
+  - option "Bulgaria"
+  - option "Burkina Faso"
+  - option "Burundi"
+  - option "Cambodia"
+  - option "Cameroon"
+  - option "Canada"
+  - option "Cape Verde"
+  - option "Cayman Islands"
+  - option "Central African Republic"
+  - option "Chad"
+  - option "Chile"
+  - option "China"
+  - option "Christmas Island"
+  - option "Cocos (Keeling) Islands"
+  - option "Colombia"
+  - option "Comoros"
+  - option "Congo"
+  - option "Congo, Democratic Republic"
+  - option "Cook Islands"
+  - option "Costa Rica"
+  - option "Cote D'Ivoire"
+  - option "Croatia"
+  - option "Cuba"
+  - option "Curaçao"
+  - option "Cyprus"
+  - option "Czech Republic"
+  - option "Denmark"
+  - option "Djibouti"
+  - option "Dominica"
+  - option "Dominican Republic"
+  - option "Ecuador"
+  - option "Egypt"
+  - option "El Salvador"
+  - option "Equatorial Guinea"
+  - option "Eritrea"
+  - option "Estonia"
+  - option "Ethiopia"
+  - option "Falkland Islands (Malvinas)"
+  - option "Faroe Islands"
+  - option "Fiji"
+  - option "Finland"
+  - option "France"
+  - option "French Guiana"
+  - option "French Polynesia"
+  - option "French Southern Territories"
+  - option "Gabon"
+  - option "Gambia"
+  - option "Georgia"
+  - option "Germany"
+  - option "Ghana"
+  - option "Gibraltar"
+  - option "Greece"
+  - option "Greenland"
+  - option "Grenada"
+  - option "Guadeloupe"
+  - option "Guam"
+  - option "Guatemala"
+  - option "Guernsey"
+  - option "Guinea"
+  - option "Guinea-Bissau"
+  - option "Guyana"
+  - option "Haiti"
+  - option "Heard Island and Mcdonald Islands"
+  - option "Holy See (Vatican City State)"
+  - option "Honduras"
+  - option "Hong Kong"
+  - option "Hungary"
+  - option "Iceland"
+  - option "India"
+  - option "Indonesia"
+  - option "Iran, Islamic Republic Of"
+  - option "Iraq"
+  - option "Ireland"
+  - option "Isle Of Man"
+  - option "Israel"
+  - option "Italy"
+  - option "Jamaica"
+  - option "Japan"
+  - option "Jersey"
+  - option "Jordan"
+  - option "Kazakhstan"
+  - option "Kenya"
+  - option "Kiribati"
+  - option "Korea, Democratic People's Republic Of"
+  - option "Korea"
+  - option "Kosovo"
+  - option "Kuwait"
+  - option "Kyrgyzstan"
+  - option "Lao People's Democratic Republic"
+  - option "Latvia"
+  - option "Lebanon"
+  - option "Lesotho"
+  - option "Liberia"
+  - option "Libya"
+  - option "Liechtenstein"
+  - option "Lithuania"
+  - option "Luxembourg"
+  - option "Macao"
+  - option "Macedonia"
+  - option "Madagascar"
+  - option "Malawi"
+  - option "Malaysia"
+  - option "Maldives"
+  - option "Mali"
+  - option "Malta"
+  - option "Marshall Islands"
+  - option "Martinique"
+  - option "Mauritania"
+  - option "Mauritius"
+  - option "Mayotte"
+  - option "Mexico"
+  - option "Micronesia, Federated States Of"
+  - option "Moldova"
+  - option "Monaco"
+  - option "Mongolia"
+  - option "Montenegro"
+  - option "Montserrat"
+  - option "Morocco"
+  - option "Mozambique"
+  - option "Myanmar"
+  - option "Namibia"
+  - option "Nauru"
+  - option "Nepal"
+  - option "Netherlands"
+  - option "New Caledonia"
+  - option "New Zealand"
+  - option "Nicaragua"
+  - option "Niger"
+  - option "Nigeria"
+  - option "Niue"
+  - option "Norfolk Island"
+  - option "Northern Mariana Islands"
+  - option "Norway"
+  - option "Oman"
+  - option "Pakistan"
+  - option "Palau"
+  - option "Palestinian Territory, Occupied"
+  - option "Panama"
+  - option "Papua New Guinea"
+  - option "Paraguay"
+  - option "Peru"
+  - option "Philippines"
+  - option "Pitcairn"
+  - option "Poland"
+  - option "Portugal"
+  - option "Puerto Rico"
+  - option "Qatar"
+  - option "Reunion"
+  - option "Romania"
+  - option "Russian Federation"
+  - option "Rwanda"
+  - option "Saint Barthelemy"
+  - option "Saint Helena"
+  - option "Saint Kitts and Nevis"
+  - option "Saint Lucia"
+  - option "Saint Martin"
+  - option "Saint Pierre and Miquelon"
+  - option "Saint Vincent and Grenadines"
+  - option "Samoa"
+  - option "San Marino"
+  - option "Sao Tome and Principe"
+  - option "Saudi Arabia"
+  - option "Senegal"
+  - option "Serbia"
+  - option "Seychelles"
+  - option "Sierra Leone"
+  - option "Singapore"
+  - option "Sint Maarten (Dutch part)"
+  - option "Slovakia"
+  - option "Slovenia"
+  - option "Solomon Islands"
+  - option "Somalia"
+  - option "South Africa"
+  - option "South Georgia and Sandwich Isl."
+  - option "South Sudan"
+  - option "Spain"
+  - option "Sri Lanka"
+  - option "Sudan"
+  - option "Suriname"
+  - option "Svalbard and Jan Mayen"
+  - option "Swaziland"
+  - option "Sweden"
+  - option "Switzerland"
+  - option "Syrian Arab Republic"
+  - option "Taiwan"
+  - option "Tajikistan"
+  - option "Tanzania"
+  - option "Thailand"
+  - option "Timor-Leste"
+  - option "Togo"
+  - option "Tokelau"
+  - option "Tonga"
+  - option "Trinidad and Tobago"
+  - option "Tunisia"
+  - option "Turkey"
+  - option "Turkmenistan"
+  - option "Turks and Caicos Islands"
+  - option "Tuvalu"
+  - option "Uganda"
+  - option "Ukraine"
+  - option "United Arab Emirates"
+  - option "United Kingdom"
+  - option "United States"
+  - option "United States Outlying Islands"
+  - option "Uruguay"
+  - option "Uzbekistan"
+  - option "Vanuatu"
+  - option "Venezuela"
+  - option "Vietnam"
+  - option "Virgin Islands, British"
+  - option "Virgin Islands, U.S."
+  - option "Wallis and Futuna"
+  - option "Western Sahara"
+  - option "Yemen"
+  - option "Zambia"
+  - option "Zimbabwe"
+- text: City*
+- textbox "City"
+- text: Address*
+- textbox "Address 1"
+- text: Address*
+- textbox "Address 2"
+- text: State*
+- textbox "City* State*"
+- text: Zip Code*
+- textbox "Zip Code*"
+- button "Submit"
+- contentinfo:
+  - text: Products & Features
+  - list:
+    - listitem:
+      - link "Automation Testing Cloud"
+    - listitem:
+      - link "KaneAI - GenAI-Native Testing Agent Kane AI":
+        - text: KaneAI - GenAI-Native Testing Agent
+        - img "Kane AI"
+    - listitem:
+      - link "Cross Browser Testing"
+    - listitem:
+      - link "Real Device Cloud"
+    - listitem:
+      - link "Test Manager"
+    - listitem:
+      - link "Mobile App Testing"
+    - listitem:
+      - link "AI Testing"
+    - listitem:
+      - link "HyperExecute"
+    - listitem:
+      - link "Performance Testing"
+    - listitem:
+      - link "LT Browser"
+    - listitem:
+      - link "LT Debug"
+    - listitem:
+      - link "Local Page Testing"
+    - listitem:
+      - link "Automated Screenshots"
+    - listitem:
+      - link "Geo-Location Testing"
+    - listitem:
+      - link "Accessibility Testing"
+    - listitem:
+      - link "Responsive Testing"
+    - listitem:
+      - link "Localization Testing"
+    - listitem:
+      - link "Visual Regression Testing"
+    - listitem:
+      - link "Integrations"
+    - listitem:
+      - link "Test Analytics"
+    - listitem:
+      - link "Professional Services Lambdatest Professional Services":
+        - text: Professional Services
+        - img "Lambdatest Professional Services"
+  - text: Test on
+  - list:
+    - listitem:
+      - link "iPhone 16"
+    - listitem:
+      - link "List of Browsers"
+    - listitem:
+      - link "List of Real Devices"
+    - listitem:
+      - link "Internet Explorer"
+    - listitem:
+      - link "Firefox"
+    - listitem:
+      - link "Chrome"
+    - listitem:
+      - link "Safari Browser Online"
+    - listitem:
+      - link "Microsoft Edge"
+    - listitem:
+      - link "Opera"
+    - listitem:
+      - link "Yandex"
+    - listitem:
+      - link "Mac OS"
+    - listitem:
+      - link "Mobile Devices"
+    - listitem:
+      - link "iOS Simulator"
+    - listitem:
+      - link "Android Emulator"
+    - listitem:
+      - link "Browser Emulator"
+  - text: Browser Automation
+  - list:
+    - listitem:
+      - link "Selenium Testing"
+    - listitem:
+      - link "Selenium Grid"
+    - listitem:
+      - link "Cypress Testing"
+    - listitem:
+      - link "Playwright Testing"
+    - listitem:
+      - link "Puppeteer Testing"
+    - listitem:
+      - link "Taiko Testing"
+  - text: Mobile App Automation
+  - list:
+    - listitem:
+      - link "Appium Testing"
+    - listitem:
+      - link "Espresso Testing"
+    - listitem:
+      - link "XCUITest Testing"
+  - text: Resources
+  - list:
+    - listitem:
+      - link "TestMu Conf 2025 TestMu Conference 2025":
+        - text: TestMu Conf 2025
+        - img "TestMu Conference 2025"
+    - listitem:
+      - link "Join LambdaTest Bootcamp"
+    - listitem:
+      - link "Blogs"
+    - listitem:
+      - link "Community"
+    - listitem:
+      - link "Certifications"
+    - listitem:
+      - link "Product Updates"
+    - listitem:
+      - link "Newsletter"
+    - listitem:
+      - link "Webinars"
+    - listitem:
+      - link "Videos"
+    - listitem:
+      - link "FAQ"
+    - listitem:
+      - link "Web Technologies Compatibility"
+    - listitem:
+      - link "Automation Testing Advisor"
+    - listitem:
+      - link "Software Testing [Glossary]"
+    - listitem:
+      - link "Software Testing Questions"
+    - listitem:
+      - link "Free Online Tools"
+    - listitem:
+      - link "Mobile Testing Advisor"
+    - listitem:
+      - link "Latest Versions"
+    - listitem:
+      - link "AI Testing Tools"
+    - listitem:
+      - link "Sitemap"
+    - listitem:
+      - link "Status"
+  - text: Company
+  - list:
+    - listitem:
+      - link "About Us"
+    - listitem:
+      - link "Careers LambdaTest Career":
+        - text: Careers
+        - img "LambdaTest Career"
+    - listitem:
+      - link "Customers"
+    - listitem:
+      - link "Press"
+    - listitem:
+      - link "Achievements LambdaTest Achievements":
+        - text: Achievements
+        - img "LambdaTest Achievements"
+    - listitem:
+      - link "Reviews"
+    - listitem:
+      - link "Community & Support"
+    - listitem:
+      - link "Partners"
+    - listitem:
+      - link "Open Source"
+    - listitem:
+      - link "Content Editorial Policy"
+    - listitem:
+      - link "Write for Us"
+    - listitem:
+      - link "Become an Affiliate"
+    - listitem:
+      - link "Terms of Service"
+    - listitem:
+      - link "Privacy Policy"
+    - listitem:
+      - link "Trust"
+    - listitem:
+      - link "Team"
+    - listitem:
+      - link "Contact Us"
+  - text: Learning Hub
+  - list:
+    - listitem:
+      - link "Selenium Tutorial"
+    - listitem:
+      - link "Cypress Tutorial"
+    - listitem:
+      - link "Playwright Tutorial"
+    - listitem:
+      - link "Appium Tutorial"
+    - listitem:
+      - link "Jest Tutorial"
+    - listitem:
+      - link "More Learning Hubs"
+  - text: What's New
+  - list:
+    - listitem:
+      - link "Changelog"
+    - listitem:
+      - link "Future of QA Survey Report"
+    - listitem:
+      - link "Test on iPhone 16"
+    - listitem:
+      - link "Test on Samsung Galaxy S25 Series Test on Samsung Galaxy S25 Series":
+        - text: Test on Samsung Galaxy S25 Series
+        - img "Test on Samsung Galaxy S25 Series"
+    - listitem:
+      - link "May'25 Updates"
+    - listitem:
+      - link "Coding Jag - Issue 255"
+    - listitem:
+      - link "Best Egg [Case Study]"
+    - listitem:
+      - link "Robot Class in Selenium [Blog]"
+    - listitem:
+      - link "AI Automation [Hub]"
+    - listitem:
+      - link "Accessibility Testing 101 [Certification]"
+  - img "LambdaTest Logo"
+  - paragraph: Deliver unparalleled digital experience with our Next-Gen, AI-Native testing cloud platform. Ensure exceptional user experience across all devices and browsers.
+  - link "... Start free with Google":
+    - img "..."
+    - text: Start free with Google
+  - link "Start free with Email"
+  - text: "LambdaTest is #1 choice for SMBs and Enterprises across the globe."
+  - img "G2-2023"
+  - img "Top Rated"
+  - img "leader"
+  - img "leader"
+  - img "leader"
+  - img "Getapp"
+  - text: LambdaTest has formal standards certification and comply in line with acts and regulations across the globe.
+  - img "HIPPA"
+  - img "GDPR"
+  - img "AICPA"
+  - img "CSA"
+  - img "CCPA"
+  - img "ADA"
+  - img "BSI"
+  - img "BSI"
+  - img "BSI"
+  - img "PCI"
+  - img "FSQS"
+  - text: © 2025 LambdaTest. All rights reserved Cross Browser Testing Cloud Built With
+  - img "Love"
+  - text: For Testers
+  - list:
+    - listitem:
+      - link "Like LambdaTest on Facebook":
+        - img "Like Lambdatest on Facebook"
+    - listitem:
+      - link "Follow LambdaTest on Twitter":
+        - img "LambdaTest Twitter"
+    - listitem:
+      - link "Follow LambdaTest on LinkedIn":
+        - img "Follow LambdaTest on Linkedin"
+    - listitem:
+      - link "Like LambdaTest on Youtube":
+        - img "Subscribe LambdaTest on Youtube"
+    - listitem:
+      - link "Follow LambdaTest on Github":
+        - img "GitHub"
+    - listitem:
+      - link "Follow LambdaTest on Pinterest":
+        - img "Pinterest"
+    - listitem:
+      - link "Follow LambdaTest on Glassdoor":
+        - img "Glassdoor"
+- alert
+- button "Hello, have a question? Let’s chat."
+```
+
+# Test source
+
+```ts
+   1 | import {test,expect} from "@playwright/test"
+   2 |
+   3 | // test("URL check", async({page})=>
+   4 |
+   5 | // {
+   6 | // await page.goto("https://www.lambdatest.com/selenium-playground/")
+   7 | // await page.locator("//a[normalize-space()='Simple Form Demo']").click()
+   8 | // await expect(page.url()).toContain('simple-form-demo')
+   9 | // page.locator("//input[@id='user-message']")
+  10 | // const str= "Welcome to Lambda Test"
+  11 | // await page.locator("//input[@id='user-message']").fill(str)
+  12 | // await page.locator("#showInput").click()
+  13 | // const text= await page.locator("//p[@id='message']").textContent()
+  14 | // await page.waitForTimeout(2000)
+  15 | // await expect(text).toMatch(str)
+  16 | // console.log(text)
+  17 |
+  18 | // })
+  19 |
+  20 | test("Third Test scenario", async({page})=>
+  21 | {
+  22 |     await page.goto("https://www.lambdatest.com/selenium-playground/")
+  23 |     await page.locator("//a[normalize-space()='Input Form Submit']").click()
+> 24 |     await page.getByPlaceholder('Name').fill("asgmnt")
+     |                                         ^ Error: locator.fill: Error: strict mode violation: getByPlaceholder('Name') resolved to 3 elements:
+  25 |     await page.getByLabel('email').fill("test@user.com")
+  26 |     await page.getByRole('button',{name:'Submit'}).click()
+  27 |
+  28 | })
+```

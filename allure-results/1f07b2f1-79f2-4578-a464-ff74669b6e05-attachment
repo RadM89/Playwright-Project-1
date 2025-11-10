@@ -1,0 +1,118 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Fourth Test scenario
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\Automation\basic.spec.js:42:5
+
+# Error details
+
+```
+Error: locator.click: Unsupported token "@alert" while parsing css selector "@alert". Did you mean to CSS.escape it?
+Call log:
+  - waiting for @alert
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\Automation\basic.spec.js:50:42
+```
+
+# Page snapshot
+
+```yaml
+- link "Skip to content"
+- banner:
+  - link "automateNow Logo":
+    - img "automateNow Logo"
+  - navigation "Top Menu":
+    - list:
+      - listitem:
+        - link "Courses"
+      - listitem:
+        - link "Blog"
+- heading "Popups" [level=1]
+- navigation:
+  - link "Home"
+  - text: » Popups
+- main:
+  - article:
+    - paragraph:
+      - text: Popups (a.k.a., alerts) are a common feature in all modern web browsers. Use this page to
+      - link "practice handling the different type of popups"
+      - text: that you may encounter. Click any of the buttons below to see a different popup.
+    - button "Alert Popup"
+    - button "Confirm Popup"
+    - button "Prompt Popup"
+    - paragraph
+    - paragraph
+    - text: << click me to see a tooltip >>
+- contentinfo:
+  - complementary:
+    - paragraph:
+      - link "Learn More"
+    - paragraph:
+      - link "About"
+- text: © 2020-2025 - automateNow, LLC. All rights reserved.
+- button "Search Toggler" [expanded]
+- link "Go to top"
+```
+
+# Test source
+
+```ts
+   1 | import {test,expect} from "@playwright/test"
+   2 | import exp from "constants"
+   3 |
+   4 | // test("URL check", async({page})=>
+   5 |
+   6 | // {
+   7 | // await page.goto("https://www.lambdatest.com/selenium-playground/")
+   8 | // await page.locator("//a[normalize-space()='Simple Form Demo']").click()
+   9 | // await expect(page.url()).toContain('simple-form-demo')
+  10 | // page.locator("//input[@id='user-message']")
+  11 | // const str= "Welcome to Lambda Test"
+  12 | // await page.locator("//input[@id='user-message']").fill(str)
+  13 | // await page.locator("#showInput").click()
+  14 | // const text= await page.locator("//p[@id='message']").textContent()
+  15 | // await page.waitForTimeout(2000)
+  16 | // await expect(text).toMatch(str)
+  17 | // console.log(text)
+  18 |
+  19 | // })
+  20 |
+  21 | test.skip("Third Test scenario", async({page})=>
+  22 | {
+  23 |     await page.goto("https://www.lambdatest.com/selenium-playground/")
+  24 |     await page.locator("//a[normalize-space()='Input Form Submit']").click()
+  25 |     await page.locator("#name").fill("asgmnt")
+  26 |     await page.getByLabel('email').fill("test@user.com")
+  27 |     await page.getByRole("textbox",{name:'password'}).fill("test")
+  28 |     await page.getByPlaceholder("Company").fill("xyz")
+  29 |     await page.locator("#websitename").fill("www.test.com")
+  30 |     await page.locator("//select[@name='country']").selectOption({value:"US"})
+  31 |     await page.locator("#inputCity").fill("abc")
+  32 |     await page.getByPlaceholder("Address 1").fill("123")
+  33 |     await page.getByPlaceholder("Address 2").fill("456")
+  34 |     await page.locator("//input[@id='inputState']").fill('OJAH')
+  35 |     await page.locator("#inputZip").fill('8765')
+  36 |     await page.getByRole('button',{name:'Submit'}).click()
+  37 |     await page.waitForTimeout(3000)
+  38 |     const msg=await page.locator("//p[@class='success-msg hidden']").textContent()
+  39 |     console.log(msg)
+  40 | })
+  41 |
+  42 | test("Fourth Test scenario", async({page})=>
+  43 | {
+  44 |     await page.goto("https://practice-automation.com/popups/")
+  45 |         page.on("JSscript",async(dialog)=>
+  46 |         {
+  47 |           expect(dialog.type()).toContain("alert")
+  48 |             await dialog.accept()
+  49 |         })
+> 50 |             await page.locator("@alert").click()
+     |                                          ^ Error: locator.click: Unsupported token "@alert" while parsing css selector "@alert". Did you mean to CSS.escape it?
+  51 |             await page.waitForTimeout(3000)
+  52 | })
+```

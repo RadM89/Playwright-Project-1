@@ -1,0 +1,95 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Fourth Test scenario
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\Automation\basic.spec.js:42:5
+
+# Error details
+
+```
+Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://demo.automationtesting.in/Frames.html
+Call log:
+  - navigating to "https://demo.automationtesting.in/Frames.html", waiting until "load"
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\Automation\basic.spec.js:45:21
+```
+
+# Page snapshot
+
+```yaml
+- heading "This site can’t be reached" [level=1]
+- paragraph:
+  - strong: demo.automationtesting.in
+  - text: ’s DNS address could not be found. Diagnosing the problem.
+- paragraph
+- list:
+  - listitem:
+    - link "Try running Windows Network Diagnostics"
+    - text: .
+- text: DNS_PROBE_STARTED
+- button "Reload"
+```
+
+# Test source
+
+```ts
+   1 | import {test,expect} from "@playwright/test"
+   2 | import exp from "constants"
+   3 |
+   4 | // test("URL check", async({page})=>
+   5 |
+   6 | // {
+   7 | // await page.goto("https://www.lambdatest.com/selenium-playground/")
+   8 | // await page.locator("//a[normalize-space()='Simple Form Demo']").click()
+   9 | // await expect(page.url()).toContain('simple-form-demo')
+  10 | // page.locator("//input[@id='user-message']")
+  11 | // const str= "Welcome to Lambda Test"
+  12 | // await page.locator("//input[@id='user-message']").fill(str)
+  13 | // await page.locator("#showInput").click()
+  14 | // const text= await page.locator("//p[@id='message']").textContent()
+  15 | // await page.waitForTimeout(2000)
+  16 | // await expect(text).toMatch(str)
+  17 | // console.log(text)
+  18 |
+  19 | // })
+  20 |
+  21 | test.skip("Third Test scenario", async({page})=>
+  22 | {
+  23 |     await page.goto("https://www.lambdatest.com/selenium-playground/")
+  24 |     await page.locator("//a[normalize-space()='Input Form Submit']").click()
+  25 |     await page.locator("#name").fill("asgmnt")
+  26 |     await page.getByLabel('email').fill("test@user.com")
+  27 |     await page.getByRole("textbox",{name:'password'}).fill("test")
+  28 |     await page.getByPlaceholder("Company").fill("xyz")
+  29 |     await page.locator("#websitename").fill("www.test.com")
+  30 |     await page.locator("//select[@name='country']").selectOption({value:"US"})
+  31 |     await page.locator("#inputCity").fill("abc")
+  32 |     await page.getByPlaceholder("Address 1").fill("123")
+  33 |     await page.getByPlaceholder("Address 2").fill("456")
+  34 |     await page.locator("//input[@id='inputState']").fill('OJAH')
+  35 |     await page.locator("#inputZip").fill('8765')
+  36 |     await page.getByRole('button',{name:'Submit'}).click()
+  37 |     await page.waitForTimeout(3000)
+  38 |     const msg=await page.locator("//p[@class='success-msg hidden']").textContent()
+  39 |     console.log(msg)
+  40 | })
+  41 |
+  42 | test("Fourth Test scenario", async({context})=>
+  43 |     {
+  44 |         const page= await context.newPage()
+> 45 |          await page.goto("https://demo.automationtesting.in/Frames.html")
+     |                     ^ Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://demo.automationtesting.in/Frames.html
+  46 |         //  const frameLocator= page.frameLocator("#singleframe")
+  47 |         // await frameLocator.locator("input[type='text']").fill("Welcome")
+  48 |         // await page.waitForTimeout(3000)
+  49 |        await page.locator("//a[normalize-space()='Iframe with in an Iframe']").click()
+  50 |          const outerFrame= page.frameLocator("//iframe[@src='MultipleFrames.html']").click()
+  51 |          const innerframe= page.outerFrame.locator("//iframe[@src='SingleFrame.html']").click()
+  52 |         await page.innerframe.locator("//input[@type='text']").fill("Welcome")
+  53 |     })
+```

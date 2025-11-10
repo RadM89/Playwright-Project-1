@@ -1,0 +1,71 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Drag and drop test
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\Myfirstproject\Draganddrop.spec.js:4:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to "https://testautomationpractice.blogspot.com/", waiting until "load"
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\Myfirstproject\Draganddrop.spec.js:10:20
+```
+
+# Test source
+
+```ts
+   1 | const{test,expect, chromium}=require("@playwright/test")
+   2 | const { format } = require("path")
+   3 |
+   4 | test("Drag and drop test", async ()=>
+   5 |
+   6 |     {
+   7 |         const browser= await chromium.launch({headless:false})
+   8 |         const context= await browser.newContext()
+   9 |         const page= await context.newPage()
+> 10 |         await page.goto("https://testautomationpractice.blogspot.com/")
+     |                    ^ Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+  11 |        const Drag= page.locator("#draggable")
+  12 |         const Drop= page.locator("#droppable")
+  13 |         await Drag.dragTo(Drop)
+  14 |         await page.waitForTimeout(2000)
+  15 |         await browser.close
+  16 |         
+  17 |         
+  18 |         
+  19 |     })
+  20 |
+  21 |
+  22 | test.skip("Another DRAG AND DROP EXAMPLES", async function ({page}) {
+  23 |
+  24 |     await page.goto("http://www.dhtmlgoodies.com/scripts/drag-drop-custom/demo-drag-drop-3.html")
+  25 |     await page.dragAndDrop("#box5", "#box105")
+  26 |     await page.waitForTimeout(2000)
+  27 |    // page.clearAuth()
+  28 |     //or else
+  29 |    //const capital= await page.locator("#box5")
+  30 |    //const country= await page.locator("#box105")
+  31 |
+  32 |     
+  33 |     // await capital.hover()
+  34 |     // await page.mouse.down()  
+  35 |     // await country.hover()
+  36 |     // await page.mouse.up()
+  37 |     // await page.waitForTimeout(2000)
+  38 |
+  39 |     
+  40 | })
+  41 |
+  42 |
+  43 |
+  44 |
+  45 |
+```

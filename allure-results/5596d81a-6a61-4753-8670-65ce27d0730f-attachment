@@ -1,0 +1,83 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: alert appearing after five seconds
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\Alerts.spec.js:43:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to "https://www.tutorialspoint.com/selenium/practice/alerts.php", waiting until "load"
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\Alerts.spec.js:45:16
+```
+
+# Test source
+
+```ts
+   1 | const { test,expect } = require("@playwright/test")
+   2 |
+   3 | test("Handling the alerts",async ({page}) =>{
+   4 |
+   5 |     await page.goto("https://the-internet.herokuapp.com/javascript_alerts")
+   6 |     
+   7 |     page.on("dialog", async (d) => {
+   8 |         expect(d.type()).toContain("alert")
+   9 |         expect(d.text()).toContain("I am a JS script")
+  10 |         await d.accept()    
+  11 |
+  12 |     })
+  13 |     await page.locator("//button[text()='Click for JS Alert']").click()
+  14 |     const t=await page.locator("//p[@id='demo']").textContent()
+  15 |     console.log("Message is", +t)
+  16 | })
+  17 |
+  18 | test("Confirm alert box", async function ({page}) {
+  19 |     await page.goto("https://the-internet.herokuapp.com/javascript_alerts")
+  20 |     page.on("dialog", async (dialogWindow) => {
+  21 |         expect(dialogWindow.type()).toContain("confirm")
+  22 |         expect(dialogWindow.message()).toContain("I am a JS Confirm")
+  23 |         await page.waitForTimeout(2000)
+  24 |         await dialogWindow.dismiss() 
+  25 |        // await dialogWindow.accept()
+  26 |     
+  27 | })
+  28 | await page.locator("//button[text()='Click for JS Confirm']").click()
+  29 | })
+  30 |
+  31 | test("Confirm JS Prompt", async function ({page}) {
+  32 |     await page.goto("https://the-internet.herokuapp.com/javascript_alerts")
+  33 |     page.on("dialog", async (dialogWindow) => {
+  34 |         expect(dialogWindow.type()).toContain("prompt")
+  35 |         expect(dialogWindow.message()).toContain("I am a JS prompt")
+  36 |         await page.waitForTimeout(2000)
+  37 |         await dialogWindow.accept("Hello")
+  38 |     
+  39 | })
+  40 | await page.locator("//button[text()='Click for JS Prompt']").click()
+  41 | })
+  42 |
+  43 | test("alert appearing after five seconds", async({page})=>{
+  44 |
+> 45 |     await page.goto("https://www.tutorialspoint.com/selenium/practice/alerts.php")
+     |                ^ Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+  46 |     page.on("dialog", async(dialog)=>
+  47 |     {
+  48 |         expect(dialog.type()).toContain("alert")
+  49 |         expect(dialog.message()).toContain("Hello just appeared")
+  50 |         await dialog.accept()
+  51 |
+  52 | })
+  53 |  await page.locator("//button[@onclick='myMessage()']").click()
+  54 |  await page.waitForTimeout(1000)
+  55 |
+  56 |
+  57 | })
+```

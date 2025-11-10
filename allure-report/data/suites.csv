@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","13017","Download a file","chromium","Thu Mar 20 03:29:57 PDT 2025","passed","Thu Mar 20 03:30:10 PDT 2025","","tooltip_upload_download.spec.js","",""
+"","9039","Drag and drop test","chromium","Wed Aug 06 23:07:01 PDT 2025","passed","Wed Aug 06 23:07:10 PDT 2025","","Myfirstproject\Draganddrop.spec.js","",""
+"","19348","Clicking on TestCases button","chromium","Fri May 23 08:06:10 PDT 2025","failed","Fri May 23 08:06:29 PDT 2025","","Myfirstproject\AllinOne.spec.js","",""
+"","2","Another DRAG AND DROP EXAMPLES","chromium","Wed Aug 06 23:07:11 PDT 2025","skipped","Wed Aug 06 23:07:11 PDT 2025","","Myfirstproject\Draganddrop.spec.js","",""

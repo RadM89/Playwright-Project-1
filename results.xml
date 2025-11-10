@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="11.646341">
+<testsuite name="Myfirstproject\Draganddrop.spec.js" timestamp="2025-02-12T14:17:03.144Z" hostname="chromium" tests="2" failures="0" skipped="0" time="10.363" errors="0">
+<testcase name="Drag and drop test" classname="Myfirstproject\Draganddrop.spec.js" time="5.993">
+</testcase>
+<testcase name="Another DRAG AND DROP EXAMPLES" classname="Myfirstproject\Draganddrop.spec.js" time="4.37">
+</testcase>
+</testsuite>
+</testsuites>

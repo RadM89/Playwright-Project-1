@@ -1,0 +1,91 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: POST To Search Product without search_product parameter
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\Myfirstproject\APIpractice.spec.js:55:6
+
+# Error details
+
+```
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 400
+Received: 200
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\Myfirstproject\APIpractice.spec.js:62:37
+```
+
+# Test source
+
+```ts
+   1 | import{test,expect} from "@playwright/test"
+   2 | import { request } from "http"
+   3 |
+   4 | test("Get All Products List", async ({request}) =>
+   5 | {
+   6 |    const res= await request.get("https://automationexercise.com/api/productsList")
+   7 |    console.log(await res.json())
+   8 |   // expect(await res.status()).toBe(200)
+   9 |
+  10 | })
+  11 |
+  12 | test("POST To All Products List", async({request})=>
+  13 | {
+  14 |     const response=await request.post("https://automationexercise.com/api/productsList",
+  15 |         {
+  16 |             data:{}
+  17 |         
+  18 |
+  19 |             }
+  20 |         );
+  21 |      expect(response.status()).toBe(405)
+  22 | })
+  23 |
+  24 | test("Get All Brands List", async({request})=>
+  25 | {
+  26 |
+  27 |         const res=await request.get("https://automationexercise.com/api/brandsList")
+  28 |         console.log(await res.json())
+  29 |         expect(res.status()).toBe(200)
+  30 |
+  31 | }
+  32 | )
+  33 | test("PUT To All Brands List",async({request})=>
+  34 |     {
+  35 |     
+  36 |             const res=await request.put("https://automationexercise.com/api/brandsList")
+  37 |             console.log(await res.json())
+  38 |             expect(res.status()).toBe(405)
+  39 |         
+  40 |     }
+  41 |         )
+  42 | test("POST To Search Product", async function ({request})
+  43 |
+  44 | {
+  45 |     await request.post("https://automationexercise.com/api/searchProduct",
+  46 |         {
+  47 |             data:{"name":"jean","price":"Rs. 800","brand":"H&M","category":[]}
+  48 |
+  49 |
+  50 |         }
+  51 |
+  52 |     )
+  53 | })
+  54 |
+  55 | test.only("POST To Search Product without search_product parameter", async function ({request})
+  56 |  {
+  57 |     const response=await request.post("https://automationexercise.com/api/searchProduct",
+  58 |         {
+  59 |             data:{"name":"","brand":""}
+  60 |         }
+  61 |     )
+> 62 |     expect(await response.status()).toBe(400)
+     |                                     ^ Error: expect(received).toBe(expected) // Object.is equality
+  63 |     expect(await response.statusText()).toHaveText("Bad request")
+  64 |     expect(await response.text()).toHaveText("search_product parameter is missing in POST request")
+  65 | })
+```

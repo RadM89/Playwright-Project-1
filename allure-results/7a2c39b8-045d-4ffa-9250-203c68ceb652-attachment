@@ -1,0 +1,46 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Login test case with multiple user3
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\login_using_json_file.spec.js:8:2
+
+# Error details
+
+```
+Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", waiting until "load"
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\login_using_json_file.spec.js:11:16
+```
+
+# Test source
+
+```ts
+   1 | const{test,expect}=require("@playwright/test")
+   2 | //const testdata=JSON.parse(JSON.stringify( require("../testdata123.json"))) // stringify converts JSON file to JSON string.
+   3 | const testdata=require("../testdata123.json")
+   4 | // this is used to resize the window
+   5 | //test.use({viewport:{width:1000,height:800}})
+   6 |
+   7 | testdata.forEach((data)=>{
+   8 |  test("Login test case with multiple user" + data.id , async({page})=>
+   9 | { 
+  10 |
+> 11 |     await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+     |                ^ Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+  12 |      await page.getByPlaceholder("Username").fill(data.username)
+  13 |      await page.locator("//input[@placeholder='Password']").fill(data.password)
+  14 |      await page.locator("//button[@type='submit']").click()
+  15 |     //  const Loginurl= await page.url()
+  16 |     //  await expect(Loginurl.includes("dashboard")).toBeTruthy
+  17 |     await page.waitForTimeout(3000)
+  18 |      
+  19 | })
+  20 | })
+```

@@ -1,0 +1,63 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Frames handling
+- Location: C:\Users\Lenovo\Desktop\NodeJs\tests\frames.spec.js:3:1
+
+# Error details
+
+```
+Error: locator.click: Test timeout of 30000ms exceeded.
+Call log:
+  - waiting for locator('//fame[@name=\'packageListFrame\']').contentFrame().locator('//a[text()=\'java.applet\']')
+
+    at C:\Users\Lenovo\Desktop\NodeJs\tests\frames.spec.js:9:55
+```
+
+# Test source
+
+```ts
+   1 | const{test,expect }= require('@playwright/test')
+   2 |
+   3 | test("Frames handling", async({page}) => {
+   4 |
+   5 |     //iframe is an element where external page embedded
+   6 |     await page.goto("https://docs.oracle.com/javase/8/docs/api/")
+   7 |     const iframe=await page.frameLocator("//fame[@name='packageListFrame']")
+   8 |     await page.waitForTimeout(5000)
+>  9 |     await iframe.locator("//a[text()='java.applet']").click()
+     |                                                       ^ Error: locator.click: Test timeout of 30000ms exceeded.
+  10 |     await page.pause()
+  11 | })
+  12 |
+  13 | test("second example of frames", async({page}) =>
+  14 | {
+  15 |     await page.goto("https://ui.vision/demo/webtest/frames/")
+  16 |     //using url
+  17 |     const f=await page.frame({url:'https://ui.vision/demo/webtest/frames/frame_1.html'})
+  18 |    await f.locator("input[name='mytext1']").fill("Hello")
+  19 |     //frames using name of the frame
+  20 |    // const frames=await page.frame("frame[src='frame_2.html']")
+  21 |    //await frames.locator("input[name='mytext2']").fill("World")
+  22 |
+  23 | })
+  24 |
+  25 | test.skip("Inner frames access", async ({page}) =>
+  26 | {
+  27 |     await page.goto("https://ui.vision/demo/webtest/frames/")
+  28 |     const parentframe=await page.frameLocator("(//frame)[3]")
+  29 |     //await parentframe.locator("input[name='mytext3']").fill("Automation")
+  30 |
+  31 |     const childframe= await parentframe.childframe()
+  32 |         
+  33 | }
+  34 |
+  35 |
+  36 |
+  37 | )
+```

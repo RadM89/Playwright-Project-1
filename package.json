@@ -1,0 +1,22 @@
+{
+    "name": "nodejs",
+    "version": "1.0.0",
+    "main": "index.js",
+    "scripts": {
+        "test_dev": "cross-env TEST_ENV=dev npx playwright test diff_env.spec.js --headed",
+        "test_uat": "cross-env TEST_ENV=uat npx playwright test diff_env.spec.js"    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "devDependencies": {
+        "@playwright/test": "^1.51.0",
+        "@types/node": "^22.12.0",
+        "allure-playwright": "^3.1.0"
+    },
+    "dependencies": {
+        "cross-env": "^10.0.0",
+        "csv-parse": "^6.1.0",
+        "dotenv": "^17.2.1"
+    }
+}
